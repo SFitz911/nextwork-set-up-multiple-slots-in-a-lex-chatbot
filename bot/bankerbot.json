@@ -1,0 +1,158 @@
+{
+  "name": "BankerBot",
+  "locale": "en_US",
+  "idleSessionTTLInSeconds": 300,
+  "nluConfidenceThreshold": 0.4,
+  "slotTypes": {
+    "accountType": {
+      "values": [
+        {
+          "value": "Checking",
+          "synonyms": [
+            "cheque",
+            "current",
+            "checking account"
+          ]
+        },
+        {
+          "value": "Savings",
+          "synonyms": [
+            "saving",
+            "save",
+            "savings account"
+          ]
+        },
+        {
+          "value": "Credit",
+          "synonyms": [
+            "credit card",
+            "visa",
+            "mastercard",
+            "amex",
+            "american express"
+          ]
+        }
+      ],
+      "resolution": "TopResolution"
+    }
+  },
+  "intents": {
+    "WelcomeIntent": {
+      "utterances": [
+        "Hi",
+        "Hello",
+        "I need help",
+        "Can you help me?",
+        "Good morning",
+        "Hey there",
+        "Hi BankerBot"
+      ],
+      "closingResponse": [
+        "Hi! I'm BB, the Banking Bot. How can I help you today?",
+        "Hey there, I'm BankerBot! I can check your balance or move money. What do you need?",
+        "Hello! BankerBot here. Ask me about your account balance or a transfer."
+      ]
+    },
+    "FallbackIntent": {
+      "closingResponse": [
+        "Sorry, I didn't follow that. You can ask me for your balance, to move money between your accounts, or to pay a bill.",
+        "Hmm, I didn't catch that. Try something like 'check my balance' or 'transfer money'."
+      ]
+    },
+    "CheckBalance": {
+      "utterances": [
+        "What's the balance in my account?",
+        "Check my account balance",
+        "What's the balance in my {accountType} account?",
+        "How much do I have in {accountType} ?",
+        "I want to check the balance",
+        "Can you help me with account balance?",
+        "Balance in {accountType}"
+      ],
+      "slots": {
+        "dateOfBirth": {
+          "type": "AMAZON.Date",
+          "prompt": "For verification purposes, what is your date of birth?",
+          "retryPrompt": "Sorry, I need a date like 1990-04-21. What is your date of birth?",
+          "maxRetries": 2,
+          "failureResponse": "Sorry, I couldn't verify you. Please try again later or call support."
+        },
+        "accountType": {
+          "type": "accountType",
+          "prompt": [
+            "What type of account would you like to check?",
+            "Which account: checking, savings or credit?"
+          ],
+          "retryPrompt": "I can check Checking, Savings or Credit. Which one?",
+          "maxRetries": 2,
+          "failureResponse": "Sorry, I don't recognize that account type. Let's start again."
+        }
+      },
+      "closingResponse": "Intent CheckBalance fulfilled",
+      "fulfillmentCodeHook": true,
+      "outputContexts": {
+        "contextCheckBalance": 3
+      }
+    },
+    "FollowupCheckBalance": {
+      "utterances": [
+        "How about my {accountType} account?",
+        "What about {accountType} ?",
+        "And in {accountType} ?"
+      ],
+      "inputContexts": [
+        "contextCheckBalance"
+      ],
+      "fulfillmentCodeHook": true,
+      "slotDefaultsFromContext": {
+        "dateOfBirth": "contextCheckBalance"
+      },
+      "slots": {
+        "accountType": {
+          "type": "accountType",
+          "prompt": [
+            "What type of account would you like to check?",
+            "Which account: checking, savings or credit?"
+          ],
+          "retryPrompt": "I can check Checking, Savings or Credit. Which one?",
+          "maxRetries": 2,
+          "failureResponse": "Sorry, I don't recognize that account type. Let's start again."
+        },
+        "dateOfBirth": {
+          "type": "AMAZON.Date",
+          "prompt": "For verification purposes, what is your date of birth?",
+          "retryPrompt": "Sorry, I need a date like 1990-04-21. What is your date of birth?",
+          "maxRetries": 2,
+          "failureResponse": "Sorry, I couldn't verify you. Please try again later or call support."
+        }
+      }
+    },
+    "TransferFunds": {
+      "utterances": [
+        "Can I make a transfer?",
+        "I want to transfer funds",
+        "I'd like to transfer {transferAmount} from {sourceAccountType} to {targetAccountType}",
+        "Can I transfer {transferAmount} to my {targetAccountType}",
+        "Would you be able to help me with a transfer?",
+        "Need to make a transfer"
+      ],
+      "slots": {
+        "sourceAccountType": {
+          "type": "accountType",
+          "prompt": "Which account would you like to transfer from?"
+        },
+        "targetAccountType": {
+          "type": "accountType",
+          "prompt": "Which account are you transferring to?"
+        },
+        "transferAmount": {
+          "type": "AMAZON.Number",
+          "prompt": "How much money would you like to transfer?"
+        }
+      },
+      "confirmationPrompt": "Got it. So we are transferring ${transferAmount} from {sourceAccountType} to {targetAccountType}. Can I go ahead with the transfer?",
+      "declinationResponse": "The transfer has been cancelled.",
+      "fulfillmentCodeHook": true
+    }
+  }
+}

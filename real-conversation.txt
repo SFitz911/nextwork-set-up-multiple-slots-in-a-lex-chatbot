@@ -1,0 +1,20 @@
+Hello
+
+Check my account balance
+1990-04-21
+checking
+How about my savings account?
+
+I want to transfer funds
+checking
+savings
+250
+yes
+
+I want to transfer funds
+savings
+credit card
+40
+no
+
+what is the weather on Mars
